@@ -75,6 +75,7 @@
 }
 
 .filters {
+  container: search-filters / inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -104,14 +105,16 @@
 
 .pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, …): a native date input must never push its column wider than the card. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
 }
 
-/* Native date and time inputs need room; stack them on very narrow phones. */
-@media (max-width: 359.98px) {
+/* Two native date inputs side by side need about 400px of form width. Stack them when the form
+   is narrower: small phones, and the 320px filter column on desktop. */
+@container search-filters (max-width: 399.98px) {
   .pair {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

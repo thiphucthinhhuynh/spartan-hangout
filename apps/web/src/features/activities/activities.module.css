@@ -193,7 +193,8 @@
 /* Date on its own line, then start and end side by side; one row from tablet up. */
 .whenRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, …): native date/time inputs must never push a column wider than the form. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4) var(--space-3);
   margin-bottom: calc(-1 * var(--space-3));
 }
@@ -541,7 +542,7 @@
   }
 
   .whenRow {
-    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
   }
 
   .whenRow > :first-child {
