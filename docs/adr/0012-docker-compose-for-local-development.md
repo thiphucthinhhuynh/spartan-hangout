@@ -20,7 +20,7 @@ Four developers, likely on different operating systems (including WSL), need the
 | Alternative | Why not chosen |
 |---|---|
 | Everyone installs PostgreSQL natively | Versions and setup steps differ by OS, causing "works on my machine" problems |
-| Run the apps inside Compose too | Slower file watching (especially on WSL/macOS) and harder debugging, with no real benefit for this team |
+| Run the apps inside Compose too | Slower file watching (especially on WSL/macOS) and harder debugging, with no real benefit for this project |
 | Hosted dev database | Requires network access, gets shared and polluted between developers, and costs money |
 | Add a mail-catcher container | Not needed. Printing the link to the console is enough to complete verification locally |
 

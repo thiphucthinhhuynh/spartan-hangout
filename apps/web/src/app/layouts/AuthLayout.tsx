@@ -2,12 +2,14 @@ import { Link, Outlet, ScrollRestoration } from 'react-router';
 import { MapPinIcon } from '../../components/icons.js';
 import { Logo } from '../../components/Logo.js';
 import styles from './AuthLayout.module.css';
+import { useRouteTitle } from '../useRouteTitle.js';
 
 /**
  * Signed-out screens (mockup p.1). Phones: one white column. Tablets: the same column as a card.
  * Desktop: split screen with a brand panel on the left.
  */
 export function AuthLayout() {
+  useRouteTitle();
   return (
     <div className={styles.page}>
       <div className={styles.brand} aria-hidden="true">

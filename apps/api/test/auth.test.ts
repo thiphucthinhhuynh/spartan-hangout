@@ -6,7 +6,7 @@ import { db } from '../src/db.js';
 import { createTestClock, createTestMailer, resetDb, tokenFromEmail } from './helpers.js';
 
 // Key cases for registration and email verification (FR01–FR04).
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 
 const registration = {
   email: 'Sammy.Spartan@sjsu.edu',

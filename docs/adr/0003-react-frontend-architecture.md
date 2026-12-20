@@ -29,10 +29,10 @@ The required frontend stack is React, TypeScript, React Router and TanStack Quer
 
 ## Rationale
 
-The setup uses the required libraries and nothing more. Organizing by feature mirrors the backend modules and the team's work split.
+The setup uses the required libraries and nothing more. Organizing by feature mirrors the backend modules.
 
 ## Consequences / tradeoffs
 
-- The team writes its own small UI components (Button, Chip, Card, Dialog, SpotsBar). This costs a little time in M0 and M4.
+- The project has its own small UI components (Button, Chip, Card, Dialog, SpotsBar). This costs a little time in M0 and M4.
 - No SSR, so the first load shows a brief loading state while `GET /auth/me` resolves.
 - If forms become painful later, adopting a form library would need a new ADR.

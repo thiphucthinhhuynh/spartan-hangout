@@ -9,7 +9,7 @@ It is a **responsive, mobile-first full-stack web app**, not a native mobile app
 This project is an independent implementation inspired by a team software-engineering project originally designed for SJSU CMPE 131. The original requirements and design were developed collaboratively by Team 5. This repository contains my own implementation and subsequent extensions
 
 CMPE 131 – Software Engineering, Team 5:
-Chi Huynh (Vincent), Harley Huynh, Harmilap Kasel, Thi Phuc Thinh Huynh.
+Thi Phuc Thinh Huynh, Chi Huynh (Vincent), Harley Huynh, Harmilap Kasel.
 
 ---
 
@@ -18,8 +18,8 @@ Chi Huynh (Vincent), Harley Huynh, Harmilap Kasel, Thi Phuc Thinh Huynh.
 | Item | Status |
 |---|---|
 | Proposal, high-level requirements, functional requirements (FR01–FR57), US08 design diagrams, UI mockups | Done (course deliverables) |
-| Architecture & planning documentation (this repository's `docs/`) | **Drafted, awaiting team review** |
-| [Milestone 0 – Foundation](docs/roadmap.md#m0--project-foundation) | **Committed to `main`** (roadmap tasks stay "In review" until a teammate reviews them). Workspaces, Express skeleton with `GET /api/v1/health`, Prisma setup, React app shell with the four tabs, Docker Compose, CI |
+| Architecture & planning documentation (this repository's `docs/`) | **Drafted, awaiting review** |
+| [Milestone 0 – Foundation](docs/roadmap.md#m0--project-foundation) | **Committed to `main`** (roadmap tasks stay "In review" until they are reviewed). Workspaces, Express skeleton with `GET /api/v1/health`, Prisma setup, React app shell with the four tabs, Docker Compose, CI |
 | [Milestone 1 – Registration & email verification](docs/roadmap.md#m1--registration--email-verification) | **Committed to `main`.** Register with an `@sjsu.edu` email (FR01–FR02), verification link with 24-hour expiry and resend (FR03), account activation (FR04) |
 | [Milestone 2 – Login, sessions & lockout](docs/roadmap.md#m2--login-sessions--lockout) | **Committed to `main`.** Log in and out (FR09), 30-minute idle sessions (FR10), lockout after 5 failed attempts (FR11) |
 | Responsive layout | **Implemented, awaiting review.** Phone layout from the mockups; tablet icon rail and desktop sidebar ([Q25](docs/open-questions.md#q25-target-devices)) |
@@ -34,10 +34,10 @@ Chi Huynh (Vincent), Harley Huynh, Harmilap Kasel, Thi Phuc Thinh Huynh.
 | [Milestone 11 – Reporting & administrator review](docs/roadmap.md#m11--reporting--administrator-review) | **Implemented, awaiting review.** Report students and activities with a required reason (FR50–FR52), administrators review reports and mark them Reviewed (FR53), using the working assumption for [Q14](docs/open-questions.md#q14-administrator-accounts) |
 | [Milestone 12 – Blocking](docs/roadmap.md#m12--blocking) | **Implemented, awaiting review.** Block a student from their profile (FR54): ends the connection and requests, removes them from the blocker's upcoming activities, hides their chat messages, and hides each from the other (FR55–FR57), using the working assumptions for [Q11](docs/open-questions.md#q11-no-unblock-and-no-disconnect) and [Q12](docs/open-questions.md#q12-reason-shown-when-a-block-prevents-joining) |
 | [Milestone 13 – Account removal](docs/roadmap.md#m13--account-removal) | **Implemented, awaiting review.** Remove an account with a warning and password (FR07), with every FR08 effect, using the working assumption for [Q13](docs/open-questions.md#q13-account-removal-side-effects) |
-| Other product features | Every FR is implemented; testing, stabilization and release remain |
-| Next step | [Milestone 14 – Testing, stabilization & release](docs/roadmap.md#m14--testing-stabilization--release) |
+| Other product features | Every FR is implemented |
+| [Milestone 14 – Testing, stabilization & release](docs/roadmap.md#m14--testing-stabilization--release) | **Partly done, awaiting review.** Security review with two fixes ([architecture §13.1](docs/architecture.md#131-review-results-roadmap-task-142-2026-12-20)), an accessibility pass (contrast, focus ring, page titles), a production build that doesn't depend on the host, and demo data with a [walkthrough](docs/demo.md). **Still to do:** the product test cases (task 137) and the tests and verification that depend on them (138–140), and a browser check of every screen at phone, tablet and desktop widths. **Postponed:** hosting choice and deployment (143, 145); the app is not being released yet |
 
-The setup commands and scripts below work today, and all the "Main features" exist. They are awaiting team review and the testing in Milestone 14.
+The setup commands and scripts below work today, and all the "Main features" exist. They are awaiting review and the Milestone 14 testing.
 
 ---
 
@@ -161,14 +161,29 @@ Run `npm run db:migrate` again whenever you pull new migrations. Open <http://lo
 |---|---|
 | `npm run dev` | Shared package, API and web app in watch mode |
 | `npm run build` | Build the API (`apps/api/dist`) and web app (`apps/web/dist`) |
+| `npm start` | Run the built API. With `NODE_ENV=production` it also serves the built web app (see [Production build](#production-build)) |
 | `npm run typecheck` | `tsc --noEmit` in every workspace |
 | `npm run lint` | ESLint |
 | `npm run format` / `format:check` | Prettier write / check |
 | `npm test` | Vitest in every workspace; API tests use `DATABASE_URL_TEST` (needs `docker compose up -d`) |
 | `npm run codegen` | Build `@sh/shared` and generate the Prisma client. Runs automatically before `dev`, `build`, `typecheck` and `test` |
 | `npm run check-node` | Stop with a clear message unless this terminal uses the Node version in `.nvmrc`. Runs automatically before `dev`, `build`, `typecheck` and `test` |
-| `npm run db:migrate` / `db:seed` / `db:reset` | Database lifecycle (Prisma). `db:seed` adds demo students (e.g. `sammy.spartan@sjsu.edu`, password `goSpartans1`), the demo administrator `admin@sjsu.edu` (same password) and activities; see [data-model.md](docs/data-model.md#seed-data-m4) |
+| `npm run db:migrate` / `db:seed` / `db:reset` | Database lifecycle (Prisma). `db:seed` adds demo students (e.g. `sammy.spartan@sjsu.edu`, password `goSpartans1`), the demo administrator `admin@sjsu.edu` (same password), activities, chat, messages, notifications and a report; see [data-model.md](docs/data-model.md#seed-data-m4) and [demo.md](docs/demo.md) |
+| `npm run db:deploy` | Apply migrations without prompts (`prisma migrate deploy`), for a production database |
 | `npm run admin:promote -- someone@sjsu.edu` | Makes an existing verified account an administrator |
+
+### Production build
+
+Nothing is deployed yet: the hosting and email providers are undecided ([Q23](docs/open-questions.md#q23-hosting-and-email-provider)). The build doesn't depend on the host: one Node process serves `/api/v1` and the web app from the same origin.
+
+```bash
+npm ci && npm run build
+DATABASE_URL=... npm run db:deploy        # apply migrations to the production database
+NODE_ENV=production DATABASE_URL=... APP_ORIGIN=https://your.domain \
+  SMTP_HOST=... SMTP_USER=... SMTP_PASS=... EMAIL_FROM=... npm start
+```
+
+In production, `.env` is not read, so the host must set the variables. `APP_ORIGIN` and `SMTP_HOST` are required. The "Continue as Demo User" button is left out of production builds unless the build sets `VITE_DEMO_LOGIN=true` ([Q28](docs/open-questions.md#q28-demo-user-sign-in)).
 
 ### Troubleshooting
 
@@ -189,7 +204,8 @@ Run `npm run db:migrate` again whenever you pull new migrations. Open <http://lo
 | [ADRs](docs/adr/README.md) | Architecture Decision Records |
 | [Roadmap](docs/roadmap.md) | Milestones M0–M14 with numbered tasks that can be converted into the Product Backlog |
 | [Traceability](docs/traceability.md) | FR01–FR57 mapped to module, endpoint, milestone and verification area |
-| [Open questions](docs/open-questions.md) | Unclear requirements, UI/FR conflicts, and decisions waiting on the team |
+| [Open questions](docs/open-questions.md) | Unclear requirements, UI/FR conflicts, and decisions still to be made |
+| [Demo walkthrough](docs/demo.md) | Preparing the demo data and a step-by-step tour for the presentation |
 
 **Sources of truth:** the course deliverables (Proposal, HLR, Functional Level Requirements, Design, UI mockups). When they conflict, the conflict is written down in [open-questions.md](docs/open-questions.md) instead of being decided silently.
 

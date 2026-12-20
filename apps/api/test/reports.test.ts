@@ -13,7 +13,7 @@ import {
 } from './helpers.js';
 
 // Key cases for reports and administrator review (FR50–FR53).
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 
 let app: ReturnType<typeof createApp>;
 let sammyId: string;

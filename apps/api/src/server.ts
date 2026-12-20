@@ -6,6 +6,7 @@ import { startCompleteActivitiesJob } from './jobs/completeActivities.js';
 
 const server = createApp().listen(env.PORT, () => {
   console.log(`Spartan Hangout API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
+  if (env.WEB_DIST_DIR) console.log(`Serving the web app from ${env.WEB_DIST_DIR}`);
 });
 const stopJob = startCompleteActivitiesJob({ db, clock: systemClock });
 

@@ -12,6 +12,7 @@ import { Logo } from '../../components/Logo.js';
 import { useCurrentUser } from '../../features/auth/api.js';
 import { NotificationBell } from '../../features/notifications/NotificationBell.js';
 import styles from './AppShell.module.css';
+import { useRouteTitle } from '../useRouteTitle.js';
 
 const tabs: { to: string; label: string; Icon: ComponentType<SVGProps<SVGSVGElement>> }[] = [
   { to: '/', label: 'Discover', Icon: CompassIcon },
@@ -25,6 +26,7 @@ const tabs: { to: string; label: string; Icon: ComponentType<SVGProps<SVGSVGElem
  * mockups. Tablets: left icon rail. Desktop: full left sidebar. Same links at every size.
  */
 export function AppShell() {
+  useRouteTitle();
   const me = useCurrentUser();
   // FR53: the report review page is only offered to administrators.
   const links =

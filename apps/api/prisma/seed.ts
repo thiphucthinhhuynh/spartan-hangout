@@ -1,13 +1,17 @@
-// Development demo data: students and activities resembling the UI mockups (roadmap task 67).
+// Development and demo data: students and activities resembling the UI mockups (roadmap task 67),
+// plus chat, a connection with direct messages, a pending request, notifications and a report so
+// every screen has something to show in the demo walkthrough (task 147, docs/demo.md).
 // Run with `npm run db:seed`. Every demo account's password is "goSpartans1".
 // Safe to run twice (it stops if the demo data exists) and refuses to run in production.
 import { PrismaPg } from '@prisma/adapter-pg';
 import { campusDateTimeToUtc, timeToMinutes, utcToCampusParts } from '@sh/shared';
 import { hashPassword } from '../src/common/password.js';
+import { orderedPair } from '../src/common/relationships.js';
 import {
   PrismaClient,
   type ActivityStatus,
   type ActivityType,
+  type Prisma,
 } from '../src/generated/prisma/client.js';
 
 if (process.env.NODE_ENV === 'production') {
@@ -189,6 +193,100 @@ async function ensureDemoAdmin() {
   console.log(`Added the demo administrator ${email} with password "${PASSWORD}".`);
 }
 
+/** n minutes before now, so seeded messages and notifications appear in a believable order. */
+function minutesAgo(n: number): Date {
+  return new Date(Date.now() - n * 60_000);
+}
+
+/**
+ * What Sammy Spartan sees after logging in: a group chat with an organizer update, a connection
+ * with Maya and an unread direct message, a pending request from Alex, and their notifications.
+ * The administrator gets one pending report to review.
+ */
+async function seedSocial(
+  tx: Prisma.TransactionClient,
+  user: (key: string) => string,
+  activity: (title: string) => string,
+) {
+  const sammy = user('sammy.spartan');
+  const soccer = activity('Pickup Soccer');
+
+  // FR35–FR39: group chat on an upcoming activity Sammy joined, including an organizer update.
+  const chat: [key: string, body: string, kind: 'MESSAGE' | 'UPDATE', ago: number][] = [
+    ['sam.kim', 'I can bring a ball and some cones.', 'MESSAGE', 180],
+    ['alex.rivera', 'Wear a light and a dark shirt so we can split teams fast.', 'UPDATE', 150],
+    ['sammy.spartan', 'See you all there!', 'MESSAGE', 120],
+  ];
+  for (const [key, body, kind, ago] of chat) {
+    await tx.activityMessage.create({
+      data: { activityId: soccer, senderId: user(key), kind, body, createdAt: minutesAgo(ago) },
+    });
+  }
+
+  // FR46–FR49: Sammy and Maya are connected and have a conversation; Maya wrote last.
+  const maya = user('maya.chen');
+  await tx.connection.create({ data: { ...orderedPair(sammy, maya), createdAt: minutesAgo(600) } });
+  const conversation = await tx.conversation.create({
+    data: { ...orderedPair(sammy, maya), lastMessageAt: minutesAgo(30) },
+  });
+  const dms: [senderId: string, body: string, ago: number][] = [
+    [sammy, 'Hey Maya! Are you going to the study group tomorrow?', 45],
+    [maya, 'Yes! I saved you a seat in room 225.', 30],
+  ];
+  for (const [senderId, body, ago] of dms) {
+    await tx.directMessage.create({
+      data: { conversationId: conversation.id, senderId, body, createdAt: minutesAgo(ago) },
+    });
+  }
+
+  // FR45: Alex (shares Sports with Sammy) asked to connect; Sammy can accept or decline.
+  const alex = user('alex.rivera');
+  await tx.connectionRequest.create({
+    data: { senderId: alex, recipientId: sammy, createdAt: minutesAgo(20) },
+  });
+
+  // FR40c, FR42, FR45, FR49: Sammy's notifications for the above (unread).
+  await tx.notification.createMany({
+    data: [
+      {
+        recipientId: sammy,
+        type: 'ACTIVITY_UPDATE',
+        activityId: soccer,
+        activityTitle: 'Pickup Soccer',
+        actorId: alex,
+        body: chat[1]![1],
+        createdAt: minutesAgo(150),
+      },
+      {
+        recipientId: sammy,
+        type: 'DIRECT_MESSAGE',
+        conversationId: conversation.id,
+        actorId: maya,
+        body: 'Maya Chen sent you a message.',
+        createdAt: minutesAgo(30),
+      },
+      {
+        recipientId: sammy,
+        type: 'CONNECTION_REQUEST',
+        actorId: alex,
+        body: 'Alex Rivera wants to connect.',
+        createdAt: minutesAgo(20),
+      },
+    ],
+  });
+
+  // FR50–FR53: one pending report for the administrator's review queue.
+  await tx.report.create({
+    data: {
+      reporterId: user('priya.nair'),
+      targetActivityId: activity('Smash Bros Night'),
+      reason: 'OTHER',
+      description: 'The location says Building B, but the lounge is in Building A.',
+      createdAt: minutesAgo(90),
+    },
+  });
+}
+
 async function main() {
   await ensureDemoAdmin();
   const emails = students.map((s) => `${s.key}@sjsu.edu`);
@@ -233,10 +331,11 @@ async function main() {
       ids.set(s.key, user.id);
     }
 
+    const activityIds = new Map<string, string>();
     for (const a of activities) {
       const date = addDays(today, a.day);
       const others = a.others.filter((key) => key !== a.organizer);
-      await tx.activity.create({
+      const activity = await tx.activity.create({
         data: {
           title: a.title,
           description: a.description,
@@ -256,11 +355,19 @@ async function main() {
           },
         },
       });
+      activityIds.set(a.title, activity.id);
     }
+
+    await seedSocial(
+      tx,
+      (key) => ids.get(key)!,
+      (title) => activityIds.get(title)!,
+    );
   });
 
   console.log(
-    `Seeded ${students.length} demo students and ${activities.length} activities. ` +
+    `Seeded ${students.length} demo students, ${activities.length} activities, chat, messages, ` +
+      'notifications and a report. ' +
       `Log in as sammy.spartan@sjsu.edu (or any of ${students.map((s) => s.key).join(', ')}) ` +
       `with password "${PASSWORD}".`,
   );

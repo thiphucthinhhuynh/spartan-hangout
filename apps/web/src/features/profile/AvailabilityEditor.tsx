@@ -1,4 +1,5 @@
 import { DAYS_OF_WEEK } from '@sh/shared';
+import { useId } from 'react';
 import { Button } from '../../components/Button.js';
 import { PlusIcon, XIcon } from '../../components/icons.js';
 import type { FieldErrors } from '../../lib/zodForm.js';
@@ -22,6 +23,7 @@ interface AvailabilityEditorProps {
 
 /** Weekly availability slots: a day plus start and end times (FR02, FR05). */
 export function AvailabilityEditor({ value, onChange, errors }: AvailabilityEditorProps) {
+  const errorIdPrefix = useId();
   function update(index: number, patch: Partial<SlotDraft>) {
     onChange(value.map((slot, i) => (i === index ? { ...slot, ...patch } : slot)));
   }
@@ -40,6 +42,9 @@ export function AvailabilityEditor({ value, onChange, errors }: AvailabilityEdit
           const endError = errors[`availability.${i}.end`];
           const rowError = dayError ?? startError ?? endError;
           const n = i + 1;
+          // Screen readers read the row's message with whichever field is invalid.
+          const errorId = `${errorIdPrefix}-slot-${i}`;
+          const describedBy = rowError ? errorId : undefined;
           return (
             <li key={i} className={styles.slot}>
               <div className={styles.slotRow}>
@@ -49,6 +54,7 @@ export function AvailabilityEditor({ value, onChange, errors }: AvailabilityEdit
                   onChange={(e) => update(i, { dayOfWeek: Number(e.target.value) })}
                   aria-label={`Day for time ${n}`}
                   aria-invalid={dayError ? true : undefined}
+                  aria-describedby={describedBy}
                 >
                   {DAYS_OF_WEEK.map((day, dayIndex) => (
                     <option key={day} value={dayIndex}>
@@ -63,6 +69,7 @@ export function AvailabilityEditor({ value, onChange, errors }: AvailabilityEdit
                   onChange={(e) => update(i, { start: e.target.value })}
                   aria-label={`Start time for time ${n}`}
                   aria-invalid={startError ? true : undefined}
+                  aria-describedby={describedBy}
                 />
                 <span className={styles.to} aria-hidden="true">
                   to
@@ -74,6 +81,7 @@ export function AvailabilityEditor({ value, onChange, errors }: AvailabilityEdit
                   onChange={(e) => update(i, { end: e.target.value })}
                   aria-label={`End time for time ${n}`}
                   aria-invalid={endError ? true : undefined}
+                  aria-describedby={describedBy}
                 />
                 <button
                   type="button"
@@ -84,7 +92,11 @@ export function AvailabilityEditor({ value, onChange, errors }: AvailabilityEdit
                   <XIcon width={20} height={20} />
                 </button>
               </div>
-              {rowError && <p className={styles.error}>{rowError}</p>}
+              {rowError && (
+                <p id={errorId} className={styles.error}>
+                  {rowError}
+                </p>
+              )}
             </li>
           );
         })}

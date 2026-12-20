@@ -14,7 +14,7 @@ import {
 } from './helpers.js';
 
 // Key cases for removing an account (FR07–FR08, open question Q13).
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 // The test clock starts at 2026-10-21, 9:00 AM on campus.
 
 const PASSWORD = 'goSpartans1';

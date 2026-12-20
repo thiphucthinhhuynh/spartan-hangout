@@ -1,6 +1,6 @@
 # Roadmap & Milestones
 
-> Status: **planned**. No milestone has started. Implementation starts only after the team approves the documentation (tasks 1–2).
+> Status: **M0–M13 implemented and awaiting review. M14 partly done.** The parts that need neither the product test cases nor a host are done. The release (tasks 143 and 145) is postponed: the app is not being deployed yet.
 
 This roadmap follows the [architecture](architecture.md). Each milestone delivers a thin, working vertical slice: database → API → UI. FR coverage per milestone is in [traceability.md](traceability.md).
 
@@ -9,7 +9,7 @@ This roadmap follows the [architecture](architecture.md). Each milestone deliver
 - **Tasks are numbered globally (1, 2, 3, …)** so they can be copied straight into the course **Product Backlog** table (*Number · Task Name · Assigned To · Completed By*). The roadmap tracks only number, name, dependencies and status; the Product Backlog adds who is assigned and who completed each task.
 - **Status** is one of `Not started`, `In progress`, `In review` (implemented, PR not merged yet), `Done`, `Cancelled`. A task is never marked Done until it is merged and meets the definition of done. **Cancelled tasks stay in the table** with status `Cancelled` and a short note. They are never deleted.
 - Each task should be about **one pull request**, reviewable in under 30 minutes.
-- "Automated tests" tasks only add a few key Vitest/Supertest tests for the new code. The **comprehensive product test cases are a separate team assignment** (task 137) and are not designed here.
+- "Automated tests" tasks only add a few key Vitest/Supertest tests for the new code. The **comprehensive product test cases** are their own task (137) and are not designed here.
 
 ### Definition of done (every task)
 
@@ -18,7 +18,7 @@ This roadmap follows the [architecture](architecture.md). Each milestone deliver
 3. Validation uses the shared Zod schemas, and errors use the standard envelope.
 4. Docs are updated if the API, data model or a decision changed, and traceability is updated.
 5. UI changes work at phone, tablet and desktop widths with no horizontal scrolling ([architecture §12.3](architecture.md#123-styling-and-responsive-layout)).
-6. A teammate reviewed and approved the PR.
+6. The diff was reviewed end to end before merging.
 
 ### Milestone overview
 
@@ -67,13 +67,13 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 **Objective:** agree on the architecture before any code is written.
 **Dependencies:** course deliverables (Proposal, HLR, FR, Design, UI).
 **Files:** `README.md`, `docs/**`.
-**Completion criteria:** the team has reviewed every doc, the ADRs are marked Accepted (or revised), and the open questions needed for M0–M2 are decided.
+**Completion criteria:** every doc has been reviewed, the ADRs are marked Accepted (or revised), and the open questions needed for M0–M2 are decided.
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
 | 1 | Draft architecture & planning docs (README, architecture, data model, API, ADRs, roadmap, traceability, open questions) | – | In progress (drafted, awaiting review) |
-| 2 | Team review of docs; mark ADRs Accepted or revise; record decisions in open-questions.md | 1 | Not started |
-| 3 | Decide which hosting/tooling accounts the team needs (GitHub repo access for all members, branch protection rights) | 2 | Not started |
+| 2 | Review the docs; mark ADRs Accepted or revise; record decisions in open-questions.md | 1 | Not started |
+| 3 | Decide which hosting/tooling accounts the team needs (GitHub repo access for all members, branch protection rights) | 2 | Cancelled — the codebase has a single owner, so no shared access is needed |
 
 ---
 
@@ -122,7 +122,7 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
-| 20 | Team decisions: Q4 activity type list, Q15 re-registration, Q26 password hashing | 2 | Done (decided 2026-10-27: UI five types; reject + offer resend; argon2) |
+| 20 | Decisions: Q4 activity type list, Q15 re-registration, Q26 password hashing | 2 | Done (decided 2026-10-27: UI five types; reject + offer resend; argon2) |
 | 21 | Prisma migration: `user` (incl. lockout columns), `availability_slot`, `email_verification_token` with CHECK constraints | 10, 20 | In review (implemented, not merged) |
 | 22 | Shared: `ActivityType`/`UserStatus`/`Role` enums, limits in `constants.ts`, `registerSchema` (domain, password rule, display name, interests ≥ 1, slots with end > start) | 6, 20 | In review (implemented, not merged) |
 | 23 | `common/time.ts`: injectable `clock`, `HH:mm` ↔ minute-of-day helpers | 8 | In review (implemented, not merged) |
@@ -149,7 +149,7 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
-| 33 | Team decisions: Q8 login layout, Q16 lockout & enumeration details | 2 | Done (decided 2026-10-27: one form; locked accounts told; only real accounts counted; no IP limit) |
+| 33 | Decisions: Q8 login layout, Q16 lockout & enumeration details | 2 | Done (decided 2026-10-27: one form; locked accounts told; only real accounts counted; no IP limit) |
 | 34 | Prisma migration: `session` table | 21 | In review (implemented, not merged) |
 | 35 | `auth.repository` session functions: create (hashed token), resolve, slide `last_seen_at`, delete | 34 | In review (implemented, not merged) |
 | 36 | `common/auth.ts`: session middleware (`req.user`, 30-minute idle), `requireAuth`, `requireAdmin`, Origin check on non-GET | 35 | In review (implemented, not merged) |
@@ -196,7 +196,7 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
-| 52 | Team decisions: Q2 create-form fields, Q3 single type, Q5 location input, Q6 images, Q20 timezone | 2 | Done (decided 2026-10-27: follow FR26; one type; free-text location; illustration per type; America/Los_Angeles) |
+| 52 | Decisions: Q2 create-form fields, Q3 single type, Q5 location input, Q6 images, Q20 timezone | 2 | Done (decided 2026-10-27: follow FR26; one type; free-text location; illustration per type; America/Los_Angeles) |
 | 53 | Prisma migration: `activity` (CHECKs), `participation`, `notification`, with indexes from data-model.md | 42, 52 | In review (implemented, not merged) |
 | 54 | Shared: `activityCreateSchema`, `activityUpdateSchema`, `ActivityStatus`/`NotificationType` enums, `ActivityCardDto`/`ActivityDetailDto` | 22 | In review (implemented, not merged) |
 | 55 | `common/time.ts`: campus-local date + time → UTC (handles daylight saving), same-date check | 23 | In review (implemented, not merged) |
@@ -227,7 +227,7 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
-| 69 | Team decisions: Q1 Discover meaning, Q9 search box behavior, Q10 Featured vs Recommended | 2 | Not started (M5 is built on the documented working assumptions until the team decides) |
+| 69 | Decisions: Q1 Discover meaning, Q9 search box behavior, Q10 Featured vs Recommended | 2 | Not started (M5 is built on the documented working assumptions until decided) |
 | 70 | Shared: `activitySearchSchema` (type, date range, start-time range, location) | 54 | In review (implemented, not merged) |
 | 71 | `activities.repository.search`: combined filters, Open + future, block exclusion, soonest first, paging (FR16–FR17) | 57, 43 | In review (implemented, not merged) |
 | 72 | `activities.repository.recommended`: raw SQL with the six FR14 conditions (timezone-aware availability) | 57, 43 | In review (implemented, not merged) |
@@ -279,7 +279,7 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 | 90 | Verify that Cancelled activities are excluded from search and recommendations, read-only, and visible only to their members (FR20, FR32) | 89 | In review (implemented, not merged) |
 | 91 | `notifications.service`: list (newest first, paged), unread count, mark read; routes under `/notifications` (FR42) | 56 | In review (implemented, not merged) |
 | 92 | Web: `CancelDialog` (confirmation + optional reason); "Cancelled" label on the detail page | 89 | In review (implemented, not merged) |
-| 93 | Team decisions Q21 (bell vs Inbox) and Q27 (polling must not keep sessions alive); web: header bell with unread badge (30 s polling) and `NotificationsPage`; opening one marks it read and follows its link | 91 | In review (implemented, not merged; built on the working assumptions for Q21 and Q27 option (a) until the team decides) |
+| 93 | Decisions Q21 (bell vs Inbox) and Q27 (polling must not keep sessions alive); web: header bell with unread badge (30 s polling) and `NotificationsPage`; opening one marks it read and follows its link | 91 | In review (implemented, not merged; built on the working assumptions for Q21 and Q27 option (a) until decided) |
 | 94 | Automated tests (key cases): who receives notifications on edit, cancel, join, leave and removal | 91 | In review (implemented, not merged) |
 
 **Completion criteria:** cancelling notifies every other participant and is irreversible. The notification list is newest first with an unread count. Opening a notification marks it read and opens the related activity.
@@ -295,7 +295,7 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
-| 95 | Team decisions: Q18 whitespace-only text, Q22 updates after start | 2 | Not started (M8 is built on the working assumptions for Q18 and Q22 until the team decides) |
+| 95 | Decisions: Q18 whitespace-only text, Q22 updates after start | 2 | Not started (M8 is built on the working assumptions for Q18 and Q22 until decided) |
 | 96 | Prisma migration: `activity_message` | 53 | In review (implemented, not merged) |
 | 97 | Shared: `messageSchema` (1–500, trimmed), `ActivityMessageDto` | 95 | In review (implemented, not merged) |
 | 98 | `messages.service`: list activity messages (current participants only, `after` cursor, hide blocked senders from the blocker); send (rejected when Cancelled/Completed) (FR35–FR37, FR55c) | 96, 97, 43 | In review (implemented, not merged) |
@@ -358,7 +358,7 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
-| 116 | Team decision Q14: how admin accounts are created | 2 | Not started (M11 is built on the Q14 working assumption until the team decides) |
+| 116 | Decision Q14: how admin accounts are created | 2 | Not started (M11 is built on the Q14 working assumption until decided) |
 | 117 | Prisma migration: `report` with partial unique indexes for pending reports | 53 | In review (implemented, not merged) |
 | 118 | Shared: `ReportReason` enum, `reportSchema` | 6 | In review (implemented, not merged) |
 | 119 | `reports.service.submit`: not own profile or activity, exactly one target, no duplicate pending, no notification to the target; `POST /reports` (FR50–FR52) | 117, 118 | In review (implemented, not merged) |
@@ -381,7 +381,7 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
-| 125 | Team decisions: Q11 unblock/disconnect, Q12 join-failure message | 2 | Not started (M12 is built on the working assumptions for Q11 and Q12 until the team decides) |
+| 125 | Decisions: Q11 unblock/disconnect, Q12 join-failure message | 2 | Not started (M12 is built on the working assumptions for Q11 and Q12 until decided) |
 | 126 | `connections.service.removeBetween` (end the connection, delete pending requests) | 106 | In review (implemented, not merged) |
 | 127 | `participation.service.removeForBlock` (reuses removal; no reason in the notification) | 81 | In review (implemented, not merged) |
 | 128 | `blocks.service.block`: no self-blocks; one transaction that inserts the block, ends the connection and requests, and removes the blocked student from the blocker's upcoming activities; no notification about the block; `POST /blocks` (FR54–FR56) | 126, 127 | In review (implemented, not merged) |
@@ -402,7 +402,7 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
-| 132 | Team decision Q13: account-removal side effects | 2 | Not started (M13 is built on the Q13 working assumption until the team decides) |
+| 132 | Decision Q13: account-removal side effects | 2 | Not started (M13 is built on the Q13 working assumption until decided) |
 | 133 | Check every FK `ON DELETE` rule against the delete summary in data-model.md; add a migration if any differ | 111, 117 | In review (checked: every rule matches, so no migration was needed) |
 | 134 | `users.service.deleteAccount`: verify password; cancel upcoming organized activities; leave joined ones; delete the user; end the session; `DELETE /users/me` (FR07–FR08) | 89, 80, 133 | In review (implemented, not merged) |
 | 135 | Web: `DeleteAccountDialog` (permanent warning + password) and the Delete action on `MyProfilePage` (FR07, FR12) | 134 | In review (implemented, not merged) |
@@ -417,21 +417,21 @@ M9–M11 depend only on what their arrows show. With four people, M9/M10 and M11
 **Objective:** verify the whole system against the requirements, fix defects, and deploy.
 **Features included:** all FRs (verification).
 **Dependencies:** M1–M13 (task 137 can start earlier).
-**Expected files/modules:** the team's test-case document (separate deliverable), additional `*.test.ts` files, production configuration, the deployment setup, final docs.
+**Expected files/modules:** the product test-case document (task 137), additional `*.test.ts` files, production configuration, the deployment setup, final docs.
 
 | # | Task Name | Depends on | Status |
 |---|---|---|---|
-| 137 | **TEAM TASK (separate CMPE 131 assignment):** design comprehensive product test cases (feature, robustness, exact test data, step-by-step instructions). Listed here only for visibility; it is not designed in this roadmap | 2 | Not started |
-| 138 | Implement the automated tests prioritized from the team's test-case document (Vitest/Supertest) | 137, 136 | Not started |
-| 139 | Run the manual test cases from the team's document; log and fix defects | 137, 136 | Not started |
+| 137 | Design comprehensive product test cases (feature, robustness, exact test data, step-by-step instructions) in a separate test-case document; not designed in this roadmap | 2 | Not started |
+| 138 | Implement the automated tests prioritized from the test-case document (Vitest/Supertest) | 137, 136 | Not started |
+| 139 | Run the manual test cases from the test-case document; log and fix defects | 137, 136 | Not started |
 | 140 | Update traceability.md: confirm each FR is implemented and verified | 138, 139 | Not started |
-| 141 | Accessibility and responsive pass across all screens (labels, focus order, contrast; phone, tablet and desktop widths per architecture §12.3) | 136 | Not started |
-| 142 | Security review against the architecture §13 checklist | 136 | Not started |
-| 143 | Team decision Q23: hosting and email provider | 2 | Not started |
-| 144 | Production build: Express serves the built SPA; production env config; `prisma migrate deploy` on release | 143 | Not started |
+| 141 | Accessibility and responsive pass across all screens (labels, focus order, contrast; phone, tablet and desktop widths per architecture §12.3) | 136 | In progress — code review of accessibility done and fixes in review (contrast, input outlines, focus ring, page titles, error announcements, reduced motion; architecture §12.3). Viewing each screen at phone, tablet and desktop widths in a browser is still to do |
+| 142 | Security review against the architecture §13 checklist | 136 | In review (implemented, not merged). Results and two fixes in architecture §13.1 |
+| 143 | Decision Q23: hosting and email provider | 2 | Not started |
+| 144 | Production build: Express serves the built SPA; production env config; `prisma migrate deploy` on release | 143 | In review (implemented, not merged). Doesn't depend on the host, so it was done before 143; host-specific settings wait for 143 |
 | 145 | Deploy to the chosen host; configure SMTP; smoke test registration → join → chat | 144 | Not started |
-| 146 | Final documentation pass: README status and setup, ADR statuses, open-question outcomes | 145 | Not started |
-| 147 | Prepare demo data and a demo walkthrough for the presentation | 145 | Not started |
+| 146 | Final documentation pass: README status and setup, ADR statuses, open-question outcomes | 145 | In progress — README, architecture, roadmap and open questions are updated for this M14 work. The final pass comes after 145; ADRs stay Proposed until they are reviewed |
+| 147 | Prepare demo data and a demo walkthrough for the presentation | 145 | In review (implemented, not merged). Uses the local setup instead of a deployed app: [demo.md](demo.md), with chat, messages, a request, notifications and a report added to the seed |
 
 **Completion criteria:** every FR in traceability.md is marked implemented and verified. No open critical defects. The app is deployed and reachable. The docs match the delivered system.
 

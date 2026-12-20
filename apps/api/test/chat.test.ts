@@ -12,7 +12,7 @@ import {
 } from './helpers.js';
 
 // Key cases for the activity group chat and organizer updates (FR35–FR39, FR40c, FR55c).
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 // The test clock starts at 2026-10-21, 9:00 AM on campus; the activity runs 4–6 PM that day.
 
 let time: ReturnType<typeof createTestClock>;

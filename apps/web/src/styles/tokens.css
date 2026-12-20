@@ -7,11 +7,18 @@
   --color-accent-hover: #cf9418;
   --color-accent-soft: #fdf3d7;
   --color-ink: #1c2a3a;
-  --color-muted: #6b7685;
+  /* Darker than the mockups' #6b7685, which was below 4.5:1 on the surface and soft backgrounds
+     (WCAG AA, roadmap task 141). */
+  --color-muted: #5f6a78;
+  /* Decorative dividers and card outlines. */
   --color-border: #e1e6ed;
+  /* Outline of form fields: needs 3:1 against the page so the field can be found (WCAG 1.4.11). */
+  --color-input-border: #848e9c;
   --color-surface: #f5f7fa;
   --color-card: #ffffff;
   --color-danger: #c62828;
+  /* Keyboard focus ring. Gold was only 2:1 on white; blue is 7:1 (WCAG 1.4.11, task 141). */
+  --color-focus: var(--color-primary);
 
   --radius-input: 12px;
   --radius-card: 16px;

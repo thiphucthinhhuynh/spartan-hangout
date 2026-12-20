@@ -2,10 +2,10 @@
 
 Maps every functional requirement (FR01–FR57, from the *Functional Level Requirements* document) to the planned design. No requirements are added here.
 
-**Verification area** shows where automated or manual verification is *planned*. The specific test cases are the team's separate testing assignment ([roadmap task 137](roadmap.md#m14--testing-stabilization--release)).
-Abbreviations: **Unit-S** = shared Zod schema unit tests · **Unit-Svc** = service unit tests (fake clock/collaborators) · **Int** = API integration tests (Supertest + test DB) · **Manual** = manual UI test from the team's test-case document.
+**Verification area** shows where automated or manual verification is *planned*. The specific test cases are designed in [roadmap task 137](roadmap.md#m14--testing-stabilization--release).
+Abbreviations: **Unit-S** = shared Zod schema unit tests · **Unit-Svc** = service unit tests (fake clock/collaborators) · **Int** = API integration tests (Supertest + test DB) · **Manual** = manual UI test from the test-case document (task 137).
 
-**Status** stays `Planned` until the feature is built, then becomes `Implemented` (marked "in review" until merged), then `Verified` once the team's test cases pass (task 140).
+**Status** stays `Planned` until the feature is built, then becomes `Implemented` (marked "in review" until merged), then `Verified` once the product test cases pass (task 140).
 
 | FR | Summary | Module | API endpoint(s) | Milestone | Verification area | Status |
 |---|---|---|---|---|---|---|

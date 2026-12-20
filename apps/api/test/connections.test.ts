@@ -12,7 +12,7 @@ import {
 } from './helpers.js';
 
 // Key cases for student discovery and connections (FR13, FR43–FR46).
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 
 type Interest = 'STUDY' | 'SPORTS' | 'FOOD' | 'SOCIAL' | 'GAMING';
 

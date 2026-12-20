@@ -86,7 +86,11 @@ export function ReportAction({ target, noun }: ReportActionProps) {
               {REPORT_REASON_LABELS[option]}
             </label>
           ))}
-          {errors.reason && <p className={styles.error}>{errors.reason}</p>}
+          {errors.reason && (
+            <p className={styles.error} role="alert">
+              {errors.reason}
+            </p>
+          )}
         </fieldset>
         <TextArea
           label="Description (optional)"

@@ -16,4 +16,4 @@
 - [ ] UI changes checked at phone, tablet and desktop widths (docs/architecture.md §12.3)
 - [ ] Validation uses the shared Zod schemas; errors use the standard envelope
 - [ ] Docs updated if the API, data model or a decision changed (incl. docs/traceability.md)
-- [ ] Reviewed and approved by a teammate
+- [ ] Diff reviewed end to end before merging

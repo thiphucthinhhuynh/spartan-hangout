@@ -13,7 +13,7 @@ import {
 } from './helpers.js';
 
 // Key cases for finding activities (FR14–FR17).
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 // The test clock starts at Wednesday 2026-10-21, 9:00 AM on campus. The viewer (createUser's
 // defaults) is interested in Study and free on Wednesdays from 4:00 to 6:00 PM.
 

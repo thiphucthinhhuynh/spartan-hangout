@@ -18,7 +18,7 @@ Add one workflow, `.github/workflows/ci.yml`, that runs on every pull request an
 5. `npm run build`
 6. `npm test`, with a **PostgreSQL service container** and `prisma migrate deploy` run against the test database first.
 
-The `main` branch is protected: a PR needs CI passing and one teammate's approval.
+Changes reach `main` only when CI passes.
 
 ## Alternatives considered
 

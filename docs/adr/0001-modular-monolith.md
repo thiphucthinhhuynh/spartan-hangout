@@ -28,7 +28,7 @@ Module rules:
 ## Rationale
 
 - **One database transaction** can cover a whole use case (join + count + notification), which is the simplest way to stay correct.
-- Each team member can own a module, which lines up with the FR groups.
+- Modules line up with the FR groups, so features can be built one module at a time.
 - Running locally, debugging and deploying each involve a single process.
 - If one area ever needed to be pulled out into its own service, clear module boundaries keep that option open. It isn't expected.
 

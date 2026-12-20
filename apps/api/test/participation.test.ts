@@ -12,7 +12,7 @@ import {
 } from './helpers.js';
 
 // Key cases for joining, leaving and removing (FR19, FR21–FR25, FR33–FR34, FR41) and My plans.
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 // The test clock starts at 2026-10-21 16:00 UTC (9:00 AM on campus); activities start the next day.
 
 let time: ReturnType<typeof createTestClock>;

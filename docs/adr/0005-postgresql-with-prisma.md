@@ -24,11 +24,11 @@ The data is strongly relational: users, activities, participation, connections, 
 |---|---|
 | MongoDB / document store | Relationships and multi-document transactions are central to this app. A relational model fits better |
 | Raw `pg` driver with hand-written SQL everywhere | More boilerplate and no typed results. Prisma still allows raw SQL where it's needed |
-| TypeORM / Sequelize / Drizzle | Valid options, but Prisma is the required ORM and has the gentlest learning curve for the team |
+| TypeORM / Sequelize / Drizzle | Valid options, but Prisma is the required ORM and has the gentlest learning curve |
 
 ## Rationale
 
-PostgreSQL gives the transactional guarantees the risky FRs need. Prisma gives every team member type-safe queries and readable migrations.
+PostgreSQL gives the transactional guarantees the risky FRs need. Prisma gives type-safe queries and readable migrations.
 
 ## Consequences / tradeoffs
 

@@ -2,7 +2,7 @@
 
 An ADR records one architectural decision that meaningfully affects the project: the context, what was decided, which alternatives were considered, and the tradeoffs accepted.
 
-All ADRs below are **Proposed**. They become **Accepted** once the team has reviewed them. To change a decision later, add a new ADR that supersedes the old one; don't edit the old one's outcome.
+All ADRs below are **Proposed**. They become **Accepted** once they have been reviewed. To change a decision later, add a new ADR that supersedes the old one; don't edit the old one's outcome.
 
 | # | Title | Status |
 |---|---|---|

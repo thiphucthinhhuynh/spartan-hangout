@@ -6,7 +6,7 @@ import { db } from '../src/db.js';
 import { createTestClock, createTestMailer, createUser, resetDb } from './helpers.js';
 
 // Key cases for login, sessions and lockout (FR09–FR11).
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 
 const EMAIL = 'sammy.spartan@sjsu.edu';
 const PASSWORD = 'goSpartans1';

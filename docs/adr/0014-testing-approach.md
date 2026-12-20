@@ -5,7 +5,7 @@
 
 ## Context
 
-The architecture must stay testable. The **detailed product test cases** (feature tests, robustness tests, exact test data, step-by-step instructions) are a **separate CMPE 131 team assignment** and are deliberately not designed in this ADR. This ADR only fixes the tools and where tests go.
+The architecture must stay testable. The **detailed product test cases** (feature tests, robustness tests, exact test data, step-by-step instructions) are designed separately (roadmap task 137) and are deliberately not part of this ADR. This ADR only fixes the tools and where tests go.
 
 ## Decision
 
@@ -17,7 +17,7 @@ The architecture must stay testable. The **detailed product test cases** (featur
   - `apps/api/src/**/*.test.ts`: service and helper unit tests, using injected fakes and the `clock`
   - `apps/api/test/integration/*.test.ts`: endpoint tests
   - `apps/web/src/**/*.test.ts`: pure helpers (formatting, `zodForm`)
-- **M0** only sets up the runner, the test database and one smoke test (`GET /health`). Real tests are added milestone by milestone, and the comprehensive cases come from the team's testing assignment.
+- **M0** only sets up the runner, the test database and one smoke test (`GET /health`). Real tests are added milestone by milestone, and the comprehensive cases come from roadmap task 137.
 
 ## Alternatives considered
 
@@ -25,12 +25,12 @@ The architecture must stay testable. The **detailed product test cases** (featur
 |---|---|
 | Jest | Works, but needs extra configuration for ESM and TypeScript. Vitest fits the Vite-based frontend and the same config style |
 | Mocking Prisma for every test | Misses real SQL behavior: constraints, raw queries, the FR23 race. Integration tests use a real database instead |
-| Browser end-to-end tools (Playwright, Cypress) | Extra tooling that isn't in the required stack. Revisit only if the team's testing assignment calls for it |
+| Browser end-to-end tools (Playwright, Cypress) | Extra tooling that isn't in the required stack. Revisit only if the product test cases (task 137) call for it |
 | A component-testing library (React Testing Library) | Undecided. See [Q24](../open-questions.md#q24-frontend-component-testing) |
 
 ## Rationale
 
-Both tools are in the required stack. Business logic in services with injected dependencies, `createApp()` without a listening server, and a disposable test database together give the team every hook it will need later.
+Both tools are in the required stack. Business logic in services with injected dependencies, `createApp()` without a listening server, and a disposable test database together provide every hook that later tests will need.
 
 ## Consequences / tradeoffs
 

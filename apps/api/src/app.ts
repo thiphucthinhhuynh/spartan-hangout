@@ -10,6 +10,7 @@ import { env } from './config/env.js';
 import { db } from './db.js';
 import type { AppDeps } from './deps.js';
 import { createApiRouter } from './routes.js';
+import { serveWebApp } from './webApp.js';
 
 /**
  * Builds the Express app without listening, so tests can drive it with Supertest.
@@ -22,16 +23,25 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
     clock: systemClock,
     appOrigin: env.APP_ORIGIN,
     secureCookies: env.NODE_ENV === 'production',
+    webDistDir: env.WEB_DIST_DIR,
     ...overrides,
   };
+  const https = new URL(deps.appOrigin).protocol === 'https:';
 
   const app = express();
-  app.use(helmet());
+  app.use(
+    helmet({
+      // Over plain http (development, or a local production try-out) these would break the page.
+      strictTransportSecurity: https,
+      contentSecurityPolicy: { directives: { upgradeInsecureRequests: https ? [] : null } },
+    }),
+  );
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
   app.use(originCheck(deps.appOrigin));
 
   app.use(API_PREFIX, createApiRouter(deps));
+  if (deps.webDistDir) app.use(serveWebApp(deps.webDistDir));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

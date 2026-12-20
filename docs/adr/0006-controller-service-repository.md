@@ -5,7 +5,7 @@
 
 ## Context
 
-Business rules such as join conditions (FR21), lockout (FR11), status transitions (FR20, FR22, FR25, FR30) and block side effects (FR55–FR56) need to be testable without HTTP and kept separate from query details. At the same time, adding a full set of layers to simple features creates boilerplate that a small team pays for on every change.
+Business rules such as join conditions (FR21), lockout (FR11), status transitions (FR20, FR22, FR25, FR30) and block side effects (FR55–FR56) need to be testable without HTTP and kept separate from query details. At the same time, adding a full set of layers to simple features creates boilerplate that has to be paid for on every change.
 
 ## Decision
 
@@ -33,7 +33,7 @@ Use **Route → Controller → Service → (Repository) → Prisma**:
 
 ## Rationale
 
-The separation goes where the risk and complexity are. The team gets testable services without boilerplate in the simple modules.
+The separation goes where the risk and complexity are. The result is testable services without boilerplate in the simple modules.
 
 ## Consequences / tradeoffs
 

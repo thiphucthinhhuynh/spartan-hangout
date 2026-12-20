@@ -26,7 +26,7 @@ The client and server need a contract. Most operations are resource-oriented CRU
 
 ## Rationale
 
-REST is familiar to every team member, maps directly onto the FR actions, and is easy to test with Supertest. Polling meets the FRs with no extra infrastructure.
+REST is familiar, maps directly onto the FR actions, and is easy to test with Supertest. Polling meets the FRs with no extra infrastructure.
 
 ## Consequences / tradeoffs
 

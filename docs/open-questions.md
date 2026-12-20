@@ -1,6 +1,6 @@
 # Open Questions
 
-These are ambiguities, conflicts between the UI mockups and the FRs, and architecture choices that **need a team decision**. None of them has been silently decided.
+These are ambiguities, conflicts between the UI mockups and the FRs, and architecture choices that **still need a decision**. None of them has been silently decided.
 
 Where the other docs need *some* value in order to stay consistent, they use the **working assumption** shown here and mark it tentative. Changing an assumption means updating the docs listed under "Affects".
 
@@ -35,7 +35,7 @@ Status values: **Open** · **Decided** (record the decision and date) · **Withd
 | Q25 | [Target devices](#q25-target-devices) | Architecture / UX | Decided 2026-10-27 |
 | Q26 | [Password hashing algorithm](#q26-password-hashing-algorithm) | Architecture | Decided 2026-10-27 |
 | Q27 | [Background polling and the 30-minute idle timeout](#q27-background-polling-and-the-30-minute-idle-timeout) | Architecture | Open (working assumption built in M7) |
-| Q28 | [Demo user sign-in](#q28-demo-user-sign-in) | UI without FR | Decided 2026-10-28 (production part open) |
+| Q28 | [Demo user sign-in](#q28-demo-user-sign-in) | UI without FR | Decided 2026-10-28 (production part: working assumption built in M14) |
 
 ---
 
@@ -47,7 +47,7 @@ Status values: **Open** · **Decided** (record the decision and date) · **Withd
   (b) The Discover tab shows activities, and student discovery gets another name (for example "People") reached from Profile or Inbox.
   (c) Rename one of them in the FR document.
 - **Working assumption:** activities at `/`, students at `/people`, both reachable from the Discover tab.
-- **Built so far (M5, 2026-10-28):** implemented with this working assumption; the status stays Open until the team decides.
+- **Built so far (M5, 2026-10-28):** implemented with this working assumption; the status stays Open until it is decided.
 - **Built so far (M9, 2026-10-29):** Discover students is at `/people` (linked from the Discover tab) and requests and connections at `/people/requests`.
 - **Affects:** architecture §12.2, roadmap M5 and M9.
 
@@ -83,7 +83,7 @@ Status values: **Open** · **Decided** (record the decision and date) · **Withd
 
 ### Q7. Other UI elements with no requirement
 
-These appear in the mockups but have no FR. They are **not planned** unless the team adds requirements:
+These appear in the mockups but have no FR. They are **not planned** unless requirements are added for them:
 
 | Element | Mockup |
 |---|---|
@@ -107,26 +107,26 @@ These appear in the mockups but have no FR. They are **not planned** unless the 
 - **Source:** p.2 shows one free-text box ("What do you want to do?") and category chips. FR16 specifies structured criteria: type, date range, start-time range and location text. There is **no keyword or title search** in the FRs.
 - **Decision needed:** what the text box searches. Options: location only (as in FR16); title as well, which is a new requirement; or replace it with a filter panel.
 - **Working assumption:** the chips set `type`. The box opens `/search`, which has the FR16 fields. No title search.
-- **Built so far (M5, 2026-10-28):** implemented with this working assumption; the status stays Open until the team decides.
+- **Built so far (M5, 2026-10-28):** implemented with this working assumption; the status stays Open until it is decided.
 
 ### Q10. Featured activities vs Recommended Activities
 
 - **Source:** p.2 shows "Featured activities · 3 near you · Today". FR14–FR15 define a **Recommended Activities** list (interests + availability, soonest first) and an empty-state message.
 - **Working assumption:** the Discover home shows the FR14 Recommended list, labeled "Recommended for you".
-- **Built so far (M5, 2026-10-28):** implemented with this working assumption; the status stays Open until the team decides.
+- **Built so far (M5, 2026-10-28):** implemented with this working assumption; the status stays Open until it is decided.
 
 ### Q11. No unblock and no disconnect
 
 - **Source:** FR54–FR57 define blocking but not unblocking. FR48 mentions a connection that "has ended", but the only way a connection ends is through a block (FR55a).
 - **Working assumption:** neither unblock nor disconnect is built. If wanted, they are new requirements.
-- **Built so far (M12, 2026-10-31):** blocking is permanent, and there is no list of blocked students. The confirmation dialog says it can't be undone. The status stays Open until the team decides.
+- **Built so far (M12, 2026-10-31):** blocking is permanent, and there is no list of blocked students. The confirmation dialog says it can't be undone. The status stays Open until it is decided.
 
 ### Q12. Reason shown when a block prevents joining
 
 - **Source:** FR21 says a failed join "shall display the reason". FR54 says the blocked student "shall not be notified", and FR56 hides the reason for a block-caused removal.
 - **Decision needed:** the exact message, for example a generic "You can't join this activity."
 - **Working assumption:** error code `JOIN_NOT_ALLOWED` with generic text that doesn't mention blocking.
-- **Built so far (M6, 2026-10-28):** implemented with this assumption; the text is "You can’t join this activity." The status stays Open until the team decides.
+- **Built so far (M6, 2026-10-28):** implemented with this assumption; the text is "You can’t join this activity." The status stays Open until it is decided.
 
 ### Q13. Account removal side effects
 
@@ -137,13 +137,13 @@ These appear in the mockups but have no FR. They are **not planned** unless the 
   - Reports filed *by* or *about* the deleted student: keep them for admins?
   - Conversations: should the other student still see the history with "Deleted Student"? FR48 would block access, since the connection is gone.
 - **Working assumption:** organizers are notified; past activities are kept with the organizer shown as "Deleted Student"; reports are kept with null references; DM history becomes inaccessible because the connection no longer exists.
-- **Built so far (M13, 2026-11-01):** implemented with this assumption. DM history is deleted rather than only made inaccessible, because `conversation` cascades with either student. The organizer's notification reads "Deleted Student left." The status stays Open until the team decides.
+- **Built so far (M13, 2026-11-01):** implemented with this assumption. DM history is deleted rather than only made inaccessible, because `conversation` cascades with either student. The organizer's notification reads "Deleted Student left." The status stays Open until it is decided.
 
 ### Q14. Administrator accounts
 
 - **Source:** FR53 defines what Administrators do, but not how they're created or how they log in.
 - **Working assumption:** admins are normal accounts with `role = ADMIN`, set by a seed or a command-line script. They log in through the same login page. The admin UI is limited to listing reports and marking them Reviewed (FR53), with no enforcement actions.
-- **Built so far (M11, 2026-10-31):** the seed adds `admin@sjsu.edu` in development, and `npm run admin:promote -- someone@sjsu.edu` promotes an existing verified account anywhere. Administrators get a Reports link in the navigation and are left out of Discover students. The status stays Open until the team decides.
+- **Built so far (M11, 2026-10-31):** the seed adds `admin@sjsu.edu` in development, and `npm run admin:promote -- someone@sjsu.edu` promotes an existing verified account anywhere. Administrators get a Reports link in the navigation and are left out of Discover students. The status stays Open until it is decided.
 
 ### Q15. Registering again with an unverified email
 
@@ -167,18 +167,18 @@ These appear in the mockups but have no FR. They are **not planned** unless the 
 
 - **Source:** FR42 says each notification stores "the title of the related activity" and "a link to the related activity". Connection-request notifications (FR45) and DM notifications (FR49) aren't about an activity. FR49 does say DM notifications link to the conversation.
 - **Working assumption:** activity fields are nullable. Connection notifications link to the other student's profile or the requests page, and DM notifications link to the conversation.
-- **Built so far (M9, 2026-10-29):** request notifications open `/people/requests`; acceptance notifications open the other student's profile (via `actorId`). The status stays Open until the team decides.
+- **Built so far (M9, 2026-10-29):** request notifications open `/people/requests`; acceptance notifications open the other student's profile (via `actorId`). The status stays Open until it is decided.
 
 ### Q18. Whitespace-only messages and fields
 
 - **Source:** FR36 and FR38 reject "empty" messages. Is `"   "` empty? The same question applies to title, display name and location.
 - **Working assumption:** all text inputs are trimmed before validation, so whitespace-only text counts as empty.
-- **Built so far (M8, 2026-10-29):** chat messages and updates follow this assumption; the status stays Open until the team decides.
+- **Built so far (M8, 2026-10-29):** chat messages and updates follow this assumption; the status stays Open until it is decided.
 
 ### Q19. Requirement numbering across documents
 
 - **Source:** The HLR document numbers user stories differently from the FR document (for example, HLR US09 is "Join" but FR US08 is "Join"). In the Design document, the diagram titled "Sequence Diagram – US08 (Join)" actually shows the *connection request* flow.
-- **Working assumption:** these docs use the **FR document's** numbering. The team may want to fix the Design document's sequence diagram.
+- **Working assumption:** these docs use the **FR document's** numbering. The Design document's sequence diagram may need fixing.
 
 ### Q20. Timezone
 
@@ -189,24 +189,25 @@ These appear in the mockups but have no FR. They are **not planned** unless the 
 
 - **Source:** The mockups have an **Inbox** tab and a **bell** icon in the header. The FRs define notifications (FR42) and DM conversations (FR49) but not where they appear.
 - **Working assumption:** the bell opens `/notifications` and shows the unread badge. Inbox lists DM conversations (and connection requests).
-- **Built so far (M7, 2026-10-29):** the header bell with the unread badge and `/notifications` are implemented with this assumption; the status stays Open until the team decides.
+- **Built so far (M7, 2026-10-29):** the header bell with the unread badge and `/notifications` are implemented with this assumption; the status stays Open until it is decided.
 - **Built so far (M10, 2026-10-31):** Inbox lists DM conversations and links to `/people/requests` for connection requests.
 
 ### Q22. Organizer updates after an activity starts
 
 - **Source:** FR38 lets the organizer post updates to an "Open or Full" activity. Unlike FR24, FR29, FR31 and FR33, it does **not** say "that has not started". FR37 makes the chat read-only only once the activity is Cancelled or Completed.
 - **Working assumption:** follow the FR literally. Updates and chat are allowed until the activity is Completed or Cancelled.
-- **Built so far (M8, 2026-10-29):** chat messages and updates follow this assumption; the status stays Open until the team decides.
+- **Built so far (M8, 2026-10-29):** chat messages and updates follow this assumption; the status stays Open until it is decided.
 
 ### Q23. Hosting and email provider
 
 - **Decision needed (by M14):** where to deploy (any host that can run one Node process alongside a managed PostgreSQL), and which SMTP provider sends verification emails. SJSU email filtering may affect delivery.
 - **Constraint:** free or low-cost tiers. No architecture change is expected either way.
+- **Status (M14):** the production build doesn't depend on the host (task 144: one process; `npm run build`, `npm run db:deploy`, `npm start`). Choosing the host and deploying (task 145) is postponed: the app is not being released yet.
 
 ### Q24. Frontend component testing
 
 - **Source:** The planned testing tools are Vitest and Supertest ([ADR-0014](adr/0014-testing-approach.md)). Rendering React components in tests would also need a DOM environment (`jsdom`) and a library such as React Testing Library.
-- **Decision needed:** whether the team's testing assignment needs automated UI tests. If it does, add a short ADR.
+- **Decision needed:** whether the product test cases (roadmap task 137) need automated UI tests. If it does, add a short ADR.
 
 ### Q25. Target devices
 
@@ -225,7 +226,7 @@ These appear in the mockups but have no FR. They are **not planned** unless the 
   (a) Polling requests send a header (e.g. `X-Background-Refresh: 1`) and the session middleware doesn't count them as activity.
   (b) Only count requests that change something (non-GET) as activity.
   (c) Accept it: an open tab counts as an active session.
-- **Working assumption (M7, 2026-10-29):** option (a). The web app sends `X-Background-Refresh: 1` when polling the unread count, and the session middleware checks the idle timeout without extending it. The status stays Open until the team decides.
+- **Working assumption (M7, 2026-10-29):** option (a). The web app sends `X-Background-Refresh: 1` when polling the unread count, and the session middleware checks the idle timeout without extending it. The status stays Open until it is decided.
 
 ### Q28. Demo user sign-in
 
@@ -233,3 +234,4 @@ These appear in the mockups but have no FR. They are **not planned** unless the 
 - **Decision (2026-10-28):** the button logs in to the seeded `sammy.spartan@sjsu.edu` account through the normal `POST /auth/login` (no new endpoint). The demo credentials are public on purpose. The button uses the logo's SJSU gold (`--color-accent`) with dark text for contrast. If the account doesn't exist (database not seeded), the page says the demo account isn't set up.
 - **Known limits:** everyone shares one account, so a guest's changes are seen by the next guest, and five wrong passwords for that email lock it for everyone (FR11). Since M13 a guest can also remove the account, because its password is public; the demo button then fails until `npm run db:seed` runs again.
 - **Still open (by M14):** the seed refuses to run in production, so the deployed app has no demo account. Decide whether production gets one (and is reset periodically) or the button is hidden there.
+- **Working assumption (M14, task 142):** the button is hidden in production builds and shown only in development, or when a build sets `VITE_DEMO_LOGIN=true`. Without a demo account, each click would be a failed login that counts toward locking whoever owns that address. If production should have a demo account, set the flag and add a way to create and reset that account.

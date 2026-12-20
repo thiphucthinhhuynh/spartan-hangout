@@ -11,4 +11,6 @@ export interface AppDeps {
   appOrigin: string;
   /** Mark the session cookie Secure (HTTPS only). On in production. */
   secureCookies: boolean;
+  /** Built web app to serve next to the API (production), or undefined when Vite serves it. */
+  webDistDir: string | undefined;
 }

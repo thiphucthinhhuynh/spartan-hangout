@@ -8,7 +8,7 @@ import { useRecommended } from './api.js';
 import styles from './discover.module.css';
 
 /**
- * Discover home (mockup p.2). Working assumptions until the team decides: the search box opens
+ * Discover home (mockup p.2). Working assumptions until decided: the search box opens
  * /search and the category chips search by type (Q9); the list is FR14's Recommended list (Q10).
  */
 export function DiscoverPage() {

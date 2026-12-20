@@ -13,7 +13,7 @@ import {
 
 // Key cases for cancellation (FR31–FR32), who receives each notification (FR40–FR41), the
 // notification list (FR42) and background polling vs the idle timeout (FR10, Q27).
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 // The test clock starts at Wednesday 2026-10-21, 9:00 AM on campus (createUser's viewer is free
 // on Wednesdays 4–6 PM and likes Study).
 

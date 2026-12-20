@@ -28,7 +28,7 @@
 
 1. Implement FR01–FR57 as written, with every FR traceable to a module and endpoint ([traceability.md](traceability.md)).
 2. Make the risky rules correct by design: capacity under concurrent joins (FR23), blocking (FR55–FR57), email privacy (FR04, FR13), and organizer-only and admin-only actions.
-3. Keep the design understandable to all four team members and buildable in one semester.
+3. Keep the design small enough for one developer to understand, build and maintain.
 4. Keep business logic testable without HTTP, and time-dependent rules testable without waiting for real time to pass.
 
 **Constraints**
@@ -544,9 +544,13 @@ Styles use CSS Modules (built into Vite) plus global CSS custom properties taken
 | `--color-primary` | `#0055A2` (SJSU blue) |
 | `--color-accent` | `#E5A823` (SJSU gold) |
 | `--color-accent-soft` | `#FDF3D7` |
-| `--color-ink` / `--color-muted` | `#1C2A3A` / `#6B7685` |
+| `--color-ink` / `--color-muted` | `#1C2A3A` / `#5F6A78` |
 | `--color-surface` | `#F5F7FA` |
+| `--color-input-border` | `#848E9C` (form field outlines) |
+| `--color-focus` | `--color-primary` (keyboard focus ring) |
 | radii | 12px inputs, 16px cards, pill chips |
+
+The accessibility pass (roadmap task 141) changed three values from the mockups to meet WCAG 2.1 AA. Muted text was `#6B7685`, which is only 4.0–4.3:1 on the surface and soft backgrounds; the new value is at least 4.78:1. Form fields now have a 3.3:1 outline instead of `--color-border` (1.25:1). The focus ring was gold, which is 2.1:1 on white; the blue ring is 7.4:1. Every screen also sets its own document title from the route's `handle.title`.
 
 Spartan Hangout is a **responsive, mobile-first web app**, not a native app ([Q25](open-questions.md#q25-target-devices)). Base styles target phones, which is what the mockups show, and wider screens are added with `min-width` media queries.
 
@@ -597,21 +601,44 @@ Rules for every new screen:
 | Secrets | Read from environment variables only, validated at startup. `.env` is git-ignored |
 | Headers | Set basic security headers (for example with the small `helmet` middleware) |
 
+### 13.1 Review results (roadmap task 142, 2026-12-20)
+
+Each row above was checked against the code.
+
+| Concern | Result | Where |
+|---|---|---|
+| Passwords | Met. argon2id; a dummy hash keeps timing equal for unknown emails | `common/password.ts` |
+| Tokens | Met. 32 random bytes, SHA-256 stored | `common/crypto.ts` |
+| Cookies | Met. `HttpOnly`, `SameSite=Lax`, `Secure` when `NODE_ENV=production` | `modules/auth/auth.cookies.ts` |
+| CSRF | Met. `Origin` check on non-GET; `express.json` parses JSON bodies only | `common/originCheck.ts`, `app.ts` |
+| Email privacy | Met. Only `toOwnProfileDto` includes the email (unit-tested) | `modules/users/users.mappers.ts` |
+| Enumeration, brute force | Met. Same login error; resend always 202; per-account lockout | `modules/auth` |
+| Injection | Met. Raw SQL uses tagged `$queryRaw` / `Prisma.sql` only. The one `$executeRawUnsafe` is in the test helper and uses table names from `pg_tables` | `activities.repository.ts`, `connections.repository.ts` |
+| XSS | Met. No `dangerouslySetInnerHTML`. The display name and link in the verification email go through `escapeHtml` | `apps/web`, `common/email.ts` |
+| Authorization | Met. Admin routes use `requireAdmin`; services check ownership and blocks | `common/auth.ts`, services |
+| Anonymous reporting | Met. The report DTO for admins is the only place reporters appear | `modules/moderation` |
+| Secrets | Met. Zod-validated at startup. **Fixed:** `APP_ORIGIN` is now required in production; before, a missing value fell back to `localhost:5173`, and the Origin check then rejected every write | `config/env.ts` |
+| Headers | Met. `helmet` defaults, including a CSP that the built SPA satisfies (no inline scripts). HSTS and `upgrade-insecure-requests` are sent only when `APP_ORIGIN` is `https://`, so a local production run over http still works | `app.ts` |
+
+Also **fixed** in this review: the "Continue as Demo User" button ([Q28](open-questions.md#q28-demo-user-sign-in)) shipped in production builds with public credentials. Production has no demo account, so each click was a failed login that counted toward locking whoever owns `sammy.spartan@sjsu.edu` (FR11). The button now appears only in development, or when a build sets `VITE_DEMO_LOGIN=true`.
+
+Accepted and not changed: there is no IP rate limiting ([Q16](open-questions.md#q16-lockout-and-enumeration-details)). Requests without an `Origin` header pass the CSRF check, because browsers always send `Origin` on cross-site writes.
+
 ---
 
 ## 14. Deployment considerations
 
 - **Local development:** Docker Compose runs PostgreSQL ([ADR-0012](adr/0012-docker-compose-for-local-development.md)). The API and web app run on the host with `npm run dev`, and Vite proxies `/api` to Express.
 - **CI:** GitHub Actions runs install, lint, type-check, build and tests against a PostgreSQL service container on every pull request and on pushes to `main` ([ADR-0013](adr/0013-github-actions-ci.md)).
-- **Production (decided in Milestone 14):** one Node process serves both `/api/v1` and the built SPA from `apps/web/dist`. Same origin means no CORS and simple cookies. It needs a managed PostgreSQL database and SMTP credentials. `prisma migrate deploy` runs on release. The hosting and email providers are open questions ([Q23](open-questions.md#q23-hosting-and-email-provider)).
-- **Configuration:** `DATABASE_URL`, `APP_ORIGIN`, `SMTP_*`, `EMAIL_FROM`, The campus time zone is the shared constant `CAMPUS_TIME_ZONE` (`America/Los_Angeles`), not configuration (ADR-0011). The session cookie is `Secure` whenever `NODE_ENV=production`.
+- **Production (built in Milestone 14, task 144; not deployed):** one Node process serves both `/api/v1` and the built SPA from `apps/web/dist` (`src/webApp.ts`). Same origin means no CORS and simple cookies. Hashed files under `/assets` are cached for a year. Any other page URL returns `index.html`, with `Cache-Control: no-cache`, for React Router. `/api/*` and missing files keep the JSON 404. The release steps are `npm ci`, `npm run build`, `npm run db:deploy` (`prisma migrate deploy`), then `npm start` with `NODE_ENV=production`. It needs a managed PostgreSQL database and SMTP credentials. The hosting and email providers are still open ([Q23](open-questions.md#q23-hosting-and-email-provider)).
+- **Configuration:** `DATABASE_URL`, `APP_ORIGIN` (required in production), `SMTP_*` (`SMTP_HOST` required in production), `EMAIL_FROM`, and optionally `WEB_DIST_DIR`. The campus time zone is the shared constant `CAMPUS_TIME_ZONE` (`America/Los_Angeles`), not configuration (ADR-0011). The session cookie is `Secure` whenever `NODE_ENV=production`.
 - **Scale assumption:** a single API instance. The scheduled job is idempotent, so a second instance would do no harm.
 
 ---
 
 ## 15. Testing architecture (future)
 
-> The **detailed product test cases** (feature tests, robustness tests, exact test data, step-by-step instructions) are a **separate CMPE 131 team assignment** and are not designed here. This section only describes where automated tests will fit.
+> The **detailed product test cases** (feature tests, robustness tests, exact test data, step-by-step instructions) are designed separately (roadmap task 137), not here. This section only describes where automated tests will fit.
 
 Planned tools: **Vitest** (test runner for all workspaces) and **Supertest** (HTTP-level tests against `createApp()`). See [ADR-0014](adr/0014-testing-approach.md) and roadmap milestone M0 for the minimal setup.
 

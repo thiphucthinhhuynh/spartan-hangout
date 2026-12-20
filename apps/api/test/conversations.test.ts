@@ -12,7 +12,7 @@ import {
 } from './helpers.js';
 
 // Key cases for direct messages (FR47–FR49).
-// The comprehensive product test cases are the team's separate testing assignment.
+// The comprehensive product test cases come from roadmap task 137.
 
 let time: ReturnType<typeof createTestClock>;
 let app: ReturnType<typeof createApp>;

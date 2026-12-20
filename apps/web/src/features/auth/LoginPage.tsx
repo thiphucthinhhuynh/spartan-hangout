@@ -24,6 +24,12 @@ function safeNextPath(next: string | null): string {
 
 /** The seeded demo student (apps/api/prisma/seed.ts; open question Q28). */
 const DEMO_USER = { email: 'sammy.spartan@sjsu.edu', password: 'goSpartans1' };
+/**
+ * Only in development unless a build turns it on with VITE_DEMO_LOGIN=true (Q28 working
+ * assumption). Production has no seeded demo account, so each click would be a failed login
+ * that counts toward locking whoever owns that address (FR11).
+ */
+const SHOW_DEMO_LOGIN = import.meta.env.DEV || import.meta.env.VITE_DEMO_LOGIN === 'true';
 
 /** Sign in (mockup p.1 · FR09–FR11). One form with email and password (open question Q8). */
 export function LoginPage() {
@@ -127,21 +133,25 @@ export function LoginPage() {
           )}
         </Button>
 
-        {demoError && (
-          <p className={styles.alert} role="alert">
-            {demoError}
-          </p>
-        )}
+        {SHOW_DEMO_LOGIN && (
+          <>
+            {demoError && (
+              <p className={styles.alert} role="alert">
+                {demoError}
+              </p>
+            )}
 
-        <Button variant="accent" fullWidth disabled={busy} onClick={handleDemo}>
-          {demoLogin.isPending ? (
-            'Signing in…'
-          ) : (
-            <>
-              <CompassIcon width={20} height={20} /> Continue as Demo User
-            </>
-          )}
-        </Button>
+            <Button variant="accent" fullWidth disabled={busy} onClick={handleDemo}>
+              {demoLogin.isPending ? (
+                'Signing in…'
+              ) : (
+                <>
+                  <CompassIcon width={20} height={20} /> Continue as Demo User
+                </>
+              )}
+            </Button>
+          </>
+        )}
       </form>
 
       {notVerified && (
