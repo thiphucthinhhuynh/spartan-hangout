@@ -13,34 +13,6 @@ Thi Phuc Thinh Huynh, Chi Huynh (Vincent), Harley Huynh, Harmilap Kasel.
 
 ---
 
-## Current project status
-
-| Item | Status |
-|---|---|
-| Proposal, high-level requirements, functional requirements (FR01–FR57), US08 design diagrams, UI mockups | Done (course deliverables) |
-| Architecture & planning documentation (this repository's `docs/`) | **Drafted, awaiting review** |
-| [Milestone 0 – Foundation](docs/roadmap.md#m0--project-foundation) | **Committed to `main`** (roadmap tasks stay "In review" until they are reviewed). Workspaces, Express skeleton with `GET /api/v1/health`, Prisma setup, React app shell with the four tabs, Docker Compose, CI |
-| [Milestone 1 – Registration & email verification](docs/roadmap.md#m1--registration--email-verification) | **Committed to `main`.** Register with an `@sjsu.edu` email (FR01–FR02), verification link with 24-hour expiry and resend (FR03), account activation (FR04) |
-| [Milestone 2 – Login, sessions & lockout](docs/roadmap.md#m2--login-sessions--lockout) | **Committed to `main`.** Log in and out (FR09), 30-minute idle sessions (FR10), lockout after 5 failed attempts (FR11) |
-| Responsive layout | **Implemented, awaiting review.** Phone layout from the mockups; tablet icon rail and desktop sidebar ([Q25](docs/open-questions.md#q25-target-devices)) |
-| [Milestone 3 – Profiles & relationship policy](docs/roadmap.md#m3--profiles--relationship-policy) | **Committed to `main`.** Own profile with private email (FR12), edit profile (FR05–FR06), other students' profiles with shared interests and no email (FR13) |
-| [Milestone 4 – Activities: create, view, edit, lifecycle](docs/roadmap.md#m4--activities-create-view-edit-lifecycle) | **Implemented, awaiting review.** Create an activity (FR26–FR28), its detail page (FR18), organizer edits with participant notifications stored (FR29–FR30, FR40a), automatic Completed status (FR20), demo seed data |
-| [Milestone 5 – Finding activities](docs/roadmap.md#m5--finding-activities) | **Implemented, awaiting review.** Recommended list on Discover (FR14–FR15) and search by category, date range, start-time range and location (FR16–FR17), using the working assumptions for [Q1](docs/open-questions.md#q1-what-discover-means), [Q9](docs/open-questions.md#q9-search-ui-vs-fr16-criteria) and [Q10](docs/open-questions.md#q10-featured-activities-vs-recommended-activities) |
-| [Milestone 6 – Joining, leaving & participants](docs/roadmap.md#m6--joining-leaving--participants) | **Implemented, awaiting review.** Join with the FR21 checks and a race-safe last spot (FR21–FR23), leave (FR24–FR25), organizer removes participants (FR33–FR34), participant list (FR19), join/leave notifications stored for the organizer (FR41), My plans |
-| [Milestone 7 – Cancellation & notifications](docs/roadmap.md#m7--cancellation--notifications) | **Implemented, awaiting review.** Organizers cancel with an optional reason (FR31–FR32), header bell with unread badge and a Notifications page (FR42) for every notification so far, using the working assumptions for [Q21](docs/open-questions.md#q21-inbox-vs-notifications-bell) and [Q27](docs/open-questions.md#q27-background-polling-and-the-30-minute-idle-timeout) |
-| [Milestone 8 – Activity chat & organizer updates](docs/roadmap.md#m8--activity-chat--organizer-updates) | **Implemented, awaiting review.** Group chat for current participants with 5-second polling (FR35–FR37), organizer updates labeled "Update" that notify participants (FR38–FR39, FR40c), read-only once cancelled or completed, using the working assumptions for [Q18](docs/open-questions.md#q18-whitespace-only-messages-and-fields) and [Q22](docs/open-questions.md#q22-organizer-updates-after-an-activity-starts) |
-| [Milestone 9 – Student discovery & connections](docs/roadmap.md#m9--student-discovery--connections) | **Implemented, awaiting review.** Meet Spartans who share interests (FR43–FR44), connection requests with the FR45 rules, accept/decline (FR46), Connect on profiles, using the working assumptions for [Q1](docs/open-questions.md#q1-what-discover-means) and [Q17](docs/open-questions.md#q17-links-for-notifications-that-are-not-about-an-activity) |
-| [Milestone 10 – Direct messages](docs/roadmap.md#m10--direct-messages) | **Implemented, awaiting review.** One-to-one messages between connected students with 5-second polling (FR47–FR48), recipient notified with a link and conversations ordered by most recent (FR49), Message button on connected profiles |
-| [Milestone 11 – Reporting & administrator review](docs/roadmap.md#m11--reporting--administrator-review) | **Implemented, awaiting review.** Report students and activities with a required reason (FR50–FR52), administrators review reports and mark them Reviewed (FR53), using the working assumption for [Q14](docs/open-questions.md#q14-administrator-accounts) |
-| [Milestone 12 – Blocking](docs/roadmap.md#m12--blocking) | **Implemented, awaiting review.** Block a student from their profile (FR54): ends the connection and requests, removes them from the blocker's upcoming activities, hides their chat messages, and hides each from the other (FR55–FR57), using the working assumptions for [Q11](docs/open-questions.md#q11-no-unblock-and-no-disconnect) and [Q12](docs/open-questions.md#q12-reason-shown-when-a-block-prevents-joining) |
-| [Milestone 13 – Account removal](docs/roadmap.md#m13--account-removal) | **Implemented, awaiting review.** Remove an account with a warning and password (FR07), with every FR08 effect, using the working assumption for [Q13](docs/open-questions.md#q13-account-removal-side-effects) |
-| Other product features | Every FR is implemented |
-| [Milestone 14 – Testing, stabilization & release](docs/roadmap.md#m14--testing-stabilization--release) | **Partly done, awaiting review.** Security review with two fixes ([architecture §13.1](docs/architecture.md#131-review-results-roadmap-task-142-2026-12-20)), an accessibility pass (contrast, focus ring, page titles), a production build that doesn't depend on the host, and demo data with a [walkthrough](docs/demo.md). **Still to do:** the product test cases (task 137) and the tests and verification that depend on them (138–140), and a browser check of every screen at phone, tablet and desktop widths. **Postponed:** hosting choice and deployment (143, 145); the app is not being released yet |
-
-The setup commands and scripts below work today, and all the "Main features" exist. They are awaiting review and the Milestone 14 testing.
-
----
-
 ## Main features
 
 | Area | What students can do |
